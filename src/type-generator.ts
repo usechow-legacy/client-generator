@@ -1,14 +1,7 @@
 import { FieldType, detailedFieldTypes } from "./types/index";
 
-export type Model = {
-    physical_name: string;
-    fields: Field[];
-};
 
-export type Field = {
-    physical_name: string;
-    field_type: FieldType;
-};
+
 
 export const generateType = (model: Model): string => {
     const typeName = capitalizeFirstLetter(model.physical_name);

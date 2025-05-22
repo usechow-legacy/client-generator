@@ -1,1 +1,0 @@
-export const schema = v.object({ text_field: v.string(),number_field: v.number(),boolean_field: v.boolen() })

@@ -1,6 +1,7 @@
-import { FieldType } from "./types";
-import { generateType, Model } from './type-generator';
+import { FieldType, Model } from "./types/index";
+import { generateType } from './type-generator';
 import { writeToFile } from "./utils/file-writer";
+import { config } from "./config";
 
 const input = {
   physicalName: "test_model",
@@ -56,7 +57,7 @@ const mappings = input.fields.map(field => inferZodType(field)).join(",")
 
 const schema = `export const schema = v.object({ ${mappings} })`
 console.log(schema)
-writeToFile('schema/fields.js', schema);
+writeToFile('generated/schema/fields.js', schema);
 
 
 // Modello di esempio
@@ -92,3 +93,50 @@ const model: Model = {
 
 const type = generateType(model);
 writeToFile(`./generated/types/${model.physical_name}.ts`, type);
+
+
+class Persona {
+  nome: string;
+  cognome: string;
+
+  constructor(nome: string, cognome: string) {
+    this.nome = nome;
+    this.cognome = cognome;
+  }
+
+  saluta(): void {
+    console.log(`Ciao, mi chiamo ${this.nome} ${this.cognome}.`);
+  }
+}
+
+// Esempio di utilizzo
+const persona = new Persona("Mario", "Rossi");
+persona.saluta(); // Output: Ciao, mi chiamo Mario Rossi.
+
+
+
+const project = 'acme';
+
+const accessToken = 'abcd.defg.hijk';
+
+const readAll = async (apiKey: string) => {
+  try {
+    const res = await fetch(`${config.host}${config.version}content/models/author`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${accessToken}`,
+        // 'x-api-key': apiKey,
+        'project': project
+      },
+    })
+
+    return await res.json();
+  } catch (error) {
+    throw error;
+  }  
+}
+
+readAll('').then(res => {
+  console.log(res);
+})
